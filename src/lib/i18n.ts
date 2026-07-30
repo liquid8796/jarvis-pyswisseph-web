@@ -1,0 +1,97 @@
+import { AppLanguage } from "./jyotish/types";
+
+/** Bilingual UI string table; single source of truth for all labels. */
+const TEXTS = {
+  appName: { vi: "Jarvis Pyswisseph", en: "Jarvis Pyswisseph" },
+  appSubtitle: {
+    vi: "Lập lá số chiêm tinh Vệ Đà (Jyotish) — Swiss Ephemeris",
+    en: "Vedic astrology chart calculator (Jyotish) — Swiss Ephemeris",
+  },
+  birthInfo: { vi: "Thông tin sinh", en: "Birth details" },
+  fullName: { vi: "Họ và tên", en: "Full name" },
+  gender: { vi: "Giới tính", en: "Gender" },
+  male: { vi: "Nam", en: "Male" },
+  female: { vi: "Nữ", en: "Female" },
+  other: { vi: "Khác", en: "Other" },
+  birthDate: { vi: "Ngày sinh", en: "Birth date" },
+  birthTime: { vi: "Giờ sinh (24h)", en: "Birth time (24h)" },
+  birthTimeHint: {
+    vi: "Giờ sinh càng chính xác thì Lagna và các nhà càng đúng.",
+    en: "The more precise the birth time, the more accurate the Lagna and houses.",
+  },
+  birthPlace: { vi: "Nơi sinh", en: "Birth place" },
+  latitude: { vi: "Vĩ độ", en: "Latitude" },
+  longitude: { vi: "Kinh độ", en: "Longitude" },
+  utcOffset: { vi: "UTC +", en: "UTC +" },
+  advanced: { vi: "Tùy chọn nâng cao", en: "Advanced options" },
+  ayanamsa: { vi: "Ayanamsa", en: "Ayanamsa" },
+  nodeType: { vi: "Nút Mặt Trăng (Rahu/Ketu)", en: "Lunar node (Rahu/Ketu)" },
+  nodeMean: { vi: "Mean (trung bình)", en: "Mean" },
+  nodeTrue: { vi: "True (thực)", en: "True" },
+  compute: { vi: "✦ Lập Lá Số", en: "✦ Cast Chart" },
+  computing: { vi: "Đang tính toán thiên văn…", en: "Computing ephemeris…" },
+  emptyTitle: { vi: "Nhập thông tin sinh và bấm “Lập Lá Số”", en: "Enter birth details and press “Cast Chart”" },
+  emptyHint: {
+    vi: "Kết quả gồm lá số D1/D9, 16 varga, panchanga, Vimshottari dasha và file xuất cho AI luận giải.",
+    en: "Results include D1/D9 charts, 16 vargas, panchanga, Vimshottari dasha and AI-ready export files.",
+  },
+  tabCharts: { vi: "Lá số", en: "Charts" },
+  tabPlanets: { vi: "Hành tinh", en: "Planets" },
+  tabPanchanga: { vi: "Panchanga", en: "Panchanga" },
+  tabDasha: { vi: "Vimshottari Dasha", en: "Vimshottari Dasha" },
+  tabYogas: { vi: "Yoga", en: "Yogas" },
+  summary: { vi: "Tóm tắt", en: "Summary" },
+  exportMd: { vi: "⬇ Markdown", en: "⬇ Markdown" },
+  exportJson: { vi: "⬇ JSON", en: "⬇ JSON" },
+  copyAi: { vi: "🤖 Sao chép cho Fable 5", en: "🤖 Copy for Fable 5" },
+  copied: {
+    vi: "Đã sao chép toàn bộ lá số (kèm yêu cầu luận giải) — dán thẳng cho Fable 5.",
+    en: "Full chart (with interpretation prompt) copied — paste it straight into Fable 5.",
+  },
+  colPlanet: { vi: "Hành tinh", en: "Planet" },
+  colLongitude: { vi: "Kinh độ", en: "Longitude" },
+  colSign: { vi: "Cung", en: "Sign" },
+  colNakshatra: { vi: "Nakshatra · Pada", en: "Nakshatra · Pada" },
+  colHouse: { vi: "Nhà", en: "House" },
+  colStatus: { vi: "Trạng thái", en: "Status" },
+  colDignity: { vi: "Phẩm vị", en: "Dignity" },
+  retro: { vi: "℞ nghịch hành", en: "℞ retrograde" },
+  combust: { vi: "thiêu đốt", en: "combust" },
+  lagna: { vi: "Lagna", en: "Lagna" },
+  lagnaLord: { vi: "Chủ tinh Lagna", en: "Lagna lord" },
+  moonSign: { vi: "Cung Mặt Trăng", en: "Moon sign" },
+  janmaNakshatra: { vi: "Janma Nakshatra", en: "Janma Nakshatra" },
+  tithi: { vi: "Tithi", en: "Tithi" },
+  vara: { vi: "Vara", en: "Vara" },
+  nakshatra: { vi: "Nakshatra", en: "Nakshatra" },
+  yoga: { vi: "Yoga", en: "Yoga" },
+  karana: { vi: "Karana", en: "Karana" },
+  sunrise: { vi: "Mặt trời mọc / lặn", en: "Sunrise / sunset" },
+  balance: { vi: "Cân bằng dasha lúc sinh", en: "Dasha balance at birth" },
+  currentDasha: { vi: "Dasha hiện tại", en: "Current dasha" },
+  now: { vi: "hiện tại", en: "now" },
+  lord: { vi: "chủ tinh", en: "lord" },
+  pada: { vi: "pada", en: "pada" },
+  noYoga: { vi: "Không phát hiện yoga", en: "No yoga detected" },
+  noYogaHint: {
+    vi: "Bộ quy tắc hiện tại chưa nhận diện yoga nào trong lá số.",
+    en: "The current rule set found no yoga in this chart.",
+  },
+  yogaNote: {
+    vi: "Danh sách yoga chỉ mang tính gợi ý từ quy tắc đơn giản; khi luận giải cần thẩm định đầy đủ điều kiện thành lập và hủy yoga.",
+    en: "Yoga list comes from simplified rules; verify formation and cancellation conditions during interpretation.",
+  },
+  footer: {
+    vi: "Vị trí hành tinh tính bằng Swiss Ephemeris · Hoàng đạo nirayana · Hệ nhà Whole Sign · Vimshottari 365.25 ngày/năm",
+    en: "Positions by Swiss Ephemeris · Nirayana zodiac · Whole Sign houses · Vimshottari year = 365.25 days",
+  },
+  errCompute: { vi: "Lỗi tính toán, vui lòng kiểm tra dữ liệu nhập.", en: "Calculation failed, please check the inputs." },
+  customCity: { vi: "— Tùy chỉnh —", en: "— Custom —" },
+  vargottama: { vi: "Vargottama (D1 = D9)", en: "Vargottama (D1 = D9)" },
+} as const;
+
+export type TextKey = keyof typeof TEXTS;
+
+export function t(key: TextKey, lang: AppLanguage): string {
+  return TEXTS[key][lang];
+}
